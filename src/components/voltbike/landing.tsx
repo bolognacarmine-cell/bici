@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motion } from 'framer-motion'
@@ -54,9 +55,13 @@ export function VoltbikeLanding() {
   const [repairsIndex, setRepairsIndex] = useState(0)
   const [repairsLightbox, setRepairsLightbox] = useState<{ src: string; alt: string } | null>(null)
   const didFetchRef = useRef(false)
-  const prefersReducedMotion = useMemo(() => {
-    if (typeof window === 'undefined') return true
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(true)
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setPrefersReducedMotion(mq.matches)
+    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
   }, [])
   const euro = useMemo(() => new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }), [])
   const dateFmt = useMemo(() => new Intl.DateTimeFormat('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric' }), [])
@@ -272,27 +277,18 @@ export function VoltbikeLanding() {
       <section id="hero" className="relative min-h-[108svh] md:min-h-[100svh] pt-28 md:pt-32">
         <div className="absolute inset-0">
           <Image
-            src="/6.jpg"
+            src="/6-hero.webp"
             alt="Officina biciclette"
             fill
             priority
             sizes="100vw"
-            className="md:hidden object-cover opacity-60"
-            style={{ objectPosition: '50% 38%' }}
+            quality={75}
+            placeholder="blur"
+            blurDataURL="data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwAgCdASoKAAoAAUAmJZwCdIExglSc8EZpWHsAAP77Y/2jJAV30b534/nW0eESydrS2m+nTapeZtjxJu39jE8ckvyOIdoBz9OyG+agRT0TJ8b2Z6naeQnQACwvWjFR19ke8oB60lYEYk0TWMmROSeL/0CAAqQAAAA="
+            className="object-cover opacity-60"
+            style={{ objectPosition: '50% 35%' }}
           />
-          <Image
-            src="/6.jpg"
-            alt=""
-            aria-hidden="true"
-            fill
-            priority
-            sizes="100vw"
-            className="hidden md:block object-cover opacity-65"
-            style={{ objectPosition: '50% 30%' }}
-          />
-          <div className="absolute inset-0 bg-[radial-gradient(1200px_700px_at_50%_18%,rgba(0,245,255,0.12),transparent_62%),radial-gradient(900px_600px_at_90%_45%,rgba(163,255,0,0.10),transparent_60%),linear-gradient(180deg,rgba(5,6,8,0.18),rgba(5,6,8,0.82))]" />
-          <div className="absolute inset-0 grid-overlay opacity-70" />
-          <div className="absolute inset-0 scanline" />
+          <div className="absolute inset-0 bg-[radial-gradient(1200px_700px_at_50%_18%,rgba(217,119,6,0.12),transparent_62%),radial-gradient(900px_600px_at_90%_45%,rgba(245,158,11,0.10),transparent_60%),linear-gradient(180deg,rgba(5,6,8,0.18),rgba(5,6,8,0.82))]" />
         </div>
 
         <div className="relative z-10 container mx-auto px-6">
@@ -305,10 +301,11 @@ export function VoltbikeLanding() {
                     <div className="text-white/65 mt-1">{dataError}</div>
                   </div>
                 )}
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-white/12 text-white/80 text-xs tracking-widest uppercase font-semibold">
-                  <span className="h-2 w-2 rounded-full bg-[rgb(0,245,255)] shadow-[0_0_18px_rgba(0,245,255,0.55)]" />
+                <nav className="flex items-center gap-2 px-4 py-2 rounded-full glass border border-white/12 text-white/80 text-xs font-medium">
+                  <span className="h-2 w-2 rounded-full bg-[rgb(217,119,6)] shadow-[0_0_12px_rgba(217,119,6,0.4)]" />
+                  <span className="sr-only">Sezione principale</span>
                   Manutenzione · riparazioni · ricambi · accessori
-                </div>
+                </nav>
 
                 <h1 className="mt-6 font-display font-extrabold tracking-tight text-[clamp(2.6rem,5vw,4.6rem)] leading-[0.98]">
                   {(data as any).brand.headline.split(' ').map((w: string, i: number) => (
@@ -335,13 +332,11 @@ export function VoltbikeLanding() {
                   </a>
                 </div>
 
-                <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl">
+                <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl">
                   {(data as any).kpis.map((k: any) => (
-                    <div key={k.label} className="hero-kpi glass border border-white/10 rounded-2xl px-4 py-4 min-w-0">
-                      <div className="text-white text-base sm:text-lg md:text-2xl font-extrabold tracking-tight leading-tight break-words">
-                        {k.value}
-                      </div>
-                      <div className="text-white/60 text-xs tracking-wide uppercase mt-1">{k.label}</div>
+                    <div key={k.label} className="glass border border-white/10 rounded-2xl px-4 py-4 min-w-0 flex flex-col">
+                      <div className="text-white flex-1 font-extrabold tracking-tight">{k.value}</div>
+                      <div className="mt-2 text-[0.75em] text-white/60">{k.label}</div>
                     </div>
                   ))}
                 </div>
@@ -361,50 +356,55 @@ export function VoltbikeLanding() {
                   <div className="text-white/50 text-xs font-semibold">Officina · Marcianise</div>
                 </div>
                 <div className="mt-6 grid grid-cols-2 gap-4">
-                  <div className="rounded-2xl bg-white/4 border border-white/10 p-4">
-                    <div className="flex items-center gap-2 text-white/85 font-semibold">
-                      <Wrench className="w-4 h-4 text-[rgb(163,255,0)]" />
-                      Manutenzione
+                  <div className="rounded-xl bg-white/4 p-4">
+                    <div className="flex items-center gap-2 text-white/85 font-medium">
+                      <Wrench className="w-4 h-4 text-[rgb(245,158,11)]" />
+                      <span className="font-medium">Manutenzione ordinaria</span>
                     </div>
-                    <div className="mt-2 text-white text-2xl font-extrabold">Check-up</div>
-                    <div className="text-white/55 text-xs mt-1">Freni · cambio · ruote</div>
+                    <div className="mt-3 text-sm text-white/60">Check-up completo di freni, cambio e ruote</div>
                   </div>
-                  <div className="rounded-2xl bg-white/4 border border-white/10 p-4">
-                    <div className="flex items-center gap-2 text-white/85 font-semibold">
-                      <Home className="w-4 h-4 text-[rgb(0,245,255)]" />
-                      A domicilio
+                  <div className="rounded-xl bg-white/4 p-4">
+                    <div className="flex items-center gap-2 text-white/85 font-medium">
+                      <Home className="w-4 h-4 text-[rgb(217,119,6)]" />
+                      <span className="font-medium">A domicilio</span>
                     </div>
-                    <div className="mt-2 text-white text-2xl font-extrabold">Su richiesta</div>
-                    <div className="text-white/55 text-xs mt-1">Riparazioni e assistenza</div>
+                    <div className="mt-3 text-sm text-white/60">Su richiesta, riparazioni a domicilio</div>
                   </div>
-                  <div className="rounded-2xl bg-white/4 border border-white/10 p-4">
-                    <div className="flex items-center gap-2 text-white/85 font-semibold">
+                  <div className="rounded-xl bg-white/4 p-4">
+                    <div className="flex items-center gap-2 text-white/85 font-medium">
                       <ShoppingBag className="w-4 h-4 text-white/70" />
-                      Accessori
+                      <span className="font-medium">Accessori in negozio</span>
                     </div>
-                    <div className="mt-2 text-white text-2xl font-extrabold">In negozio</div>
-                    <div className="text-white/55 text-xs mt-1">Ricambi · accessori · su richiesta</div>
+                    <div className="mt-3 text-sm text-white/60">Ricambi e accessori su richiesta</div>
                   </div>
-                  <div className="rounded-2xl bg-white/4 border border-white/10 p-4">
-                    <div className="flex items-center gap-2 text-white/85 font-semibold">
+                  <div className="rounded-xl bg-white/4 p-4">
+                    <div className="flex items-center gap-2 text-white/85 font-medium">
                       <MapPinned className="w-4 h-4 text-white/70" />
-                      Dove siamo
+                      <span className="font-medium">Dove siamo</span>
                     </div>
-                    <div className="mt-2 text-white text-2xl font-extrabold">Via Novelli, 51</div>
-                    <div className="text-white/55 text-xs mt-1">Marcianise (CE)</div>
+                    <div className="mt-3 text-sm text-white/60">Via Novelli, 51 - Marcianise (CE)</div>
                   </div>
                 </div>
 
-                <div className="mt-6 rounded-2xl bg-[radial-gradient(500px_260px_at_30%_20%,rgba(0,245,255,0.18),transparent_60%),radial-gradient(500px_260px_at_70%_60%,rgba(163,255,0,0.12),transparent_65%)] border border-white/10 p-4">
-                  <div className="flex items-center justify-between">
-                    <div className="text-white/80 text-sm font-semibold">Pompa gratuita</div>
-                    <div className="text-white/60 text-xs">Gonfiaggio ruote</div>
-                  </div>
-                  <div className="mt-3 flex items-center gap-2">
-                    <div className="h-2 flex-1 rounded-full bg-white/8 overflow-hidden">
-                      <div className="h-full w-[100%] bg-[linear-gradient(90deg,rgba(0,245,255,0.95),rgba(163,255,0,0.9))]" />
+                <div className="rounded-xl bg-white/4 p-4 mt-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-6 h-6 rounded-full bg-[rgb(217,119,6)] flex items-center justify-center">
+                      <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                      </svg>
                     </div>
-                    <div className="text-white font-bold text-sm">Sempre</div>
+                    <div>
+                      <div className="font-medium">Pompa aria gratuita</div>
+                      <div className="text-[0.75em] text-white/60">Disponibile nell'area attesa</div>
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -415,7 +415,7 @@ export function VoltbikeLanding() {
       </section>
 
       <section id="storia" className="py-24 md:py-32 relative">
-        <div className="absolute inset-0 bg-[radial-gradient(900px_520px_at_50%_20%,rgba(0,245,255,0.08),transparent_62%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(900px_520px_at_50%_20%,rgba(217,119,6,0.08),transparent_62%)]" />
         <div className="relative container mx-auto px-6">
           <motion.div
             variants={reveal}
@@ -425,7 +425,6 @@ export function VoltbikeLanding() {
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-4xl"
           >
-            <div className="text-white/60 text-xs tracking-widest uppercase font-semibold">Storia</div>
             <h2 className="mt-3 font-display font-extrabold tracking-tight text-4xl md:text-6xl">
               Addio a <span className="text-gradient">Vincenzo</span>
             </h2>
@@ -445,7 +444,7 @@ export function VoltbikeLanding() {
 
       {visiblePromotions.length > 0 && (
         <section id="promozioni" className="py-24 md:py-32 relative">
-          <div className="absolute inset-0 bg-[radial-gradient(900px_520px_at_20%_20%,rgba(163,255,0,0.06),transparent_62%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(900px_520px_at_20%_20%,rgba(245,158,11,0.06),transparent_62%)]" />
           <div className="relative container mx-auto px-6">
             <motion.div
               variants={reveal}
@@ -455,7 +454,6 @@ export function VoltbikeLanding() {
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               className="max-w-4xl"
             >
-              <div className="text-white/60 text-xs tracking-widest uppercase font-semibold">Promozioni</div>
               <h2 className="mt-3 font-display font-extrabold tracking-tight text-4xl md:text-6xl">
                 Offerte <span className="text-gradient">in corso</span>
               </h2>
@@ -503,7 +501,7 @@ export function VoltbikeLanding() {
                           {offerActive && offerPrice ? (
                             <>
                               {price && <div className="text-white/50 line-through font-semibold">{price}</div>}
-                              <div className="px-3 py-2 rounded-2xl bg-[rgba(163,255,0,0.10)] border border-[rgba(163,255,0,0.25)] text-white font-extrabold">
+                              <div className="px-3 py-2 rounded-2xl bg-[rgba(245,158,11,0.10)] border border-[rgba(245,158,11,0.25)] text-white font-extrabold">
                                 {offerPrice}
                               </div>
                             </>
@@ -574,7 +572,6 @@ export function VoltbikeLanding() {
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               className="max-w-4xl"
             >
-              <div className="text-white/60 text-xs tracking-widest uppercase font-semibold">Prodotti</div>
               <h2 className="mt-3 font-display font-extrabold tracking-tight text-4xl md:text-6xl">
                 Catalogo, <span className="text-gradient">ricambi</span> e accessori
               </h2>
@@ -728,7 +725,7 @@ export function VoltbikeLanding() {
       )}
 
       <section id="riparazioni" className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(900px_540px_at_10%_30%,rgba(0,245,255,0.10),transparent_60%),radial-gradient(900px_540px_at_90%_40%,rgba(163,255,0,0.08),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(900px_540px_at_10%_30%,rgba(217,119,6,0.10),transparent_60%),radial-gradient(900px_540px_at_90%_40%,rgba(245,158,11,0.08),transparent_60%)]" />
         <div className="relative z-10">
           <div id="servizi" className="sr-only" />
           <div id="officina" className="sr-only" />
@@ -742,7 +739,6 @@ export function VoltbikeLanding() {
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               className="max-w-3xl"
             >
-              <div className="text-white/60 text-xs tracking-widest uppercase font-semibold">Riparazioni</div>
               <h2 className="mt-3 font-display font-extrabold tracking-tight text-4xl md:text-6xl">
                 Riparazioni e <span className="text-gradient">manutenzione</span>
               </h2>
@@ -806,7 +802,6 @@ export function VoltbikeLanding() {
                   if (Math.abs(e.deltaX) > 0) return
                   if (Math.abs(e.deltaY) < 1) return
                   el.scrollLeft += e.deltaY
-                  e.preventDefault()
                 }}
                 onPointerDown={(e) => {
                   if (e.pointerType !== 'mouse' || e.button !== 0) return
@@ -881,7 +876,7 @@ export function VoltbikeLanding() {
                             </div>
                           </div>
                           <div className="glass border border-white/12 rounded-2xl px-4 py-3">
-                            <div className="text-white/60 text-[10px] tracking-widest uppercase font-semibold">Prenotazione</div>
+                            <div className="text-white/75 text-xs tracking-wide uppercase font-semibold">Prenotazione</div>
                             <div className="text-white font-extrabold text-lg">Su richiesta</div>
                           </div>
                         </div>
@@ -959,7 +954,7 @@ export function VoltbikeLanding() {
                 type="button"
                 aria-label={`Vai alla foto ${i + 1}`}
                 aria-current={repairsIndex === i}
-                className={`h-2.5 w-2.5 rounded-full border ${repairsIndex === i ? 'bg-[rgba(0,245,255,0.70)] border-[rgba(0,245,255,0.90)]' : 'bg-white/10 border-white/15'}`}
+                className={`h-2.5 w-2.5 rounded-full border ${repairsIndex === i ? 'bg-[rgba(217,119,6,0.70)] border-[rgba(217,119,6,0.90)]' : 'bg-white/10 border-white/15'}`}
                 onClick={() => {
                   const el = repairsTrackRef.current
                   if (!el) return
@@ -1014,12 +1009,11 @@ export function VoltbikeLanding() {
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-4xl"
           >
-            <div className="text-white/60 text-xs tracking-widest uppercase font-semibold">Perché Ciclomoto</div>
             <h2 className="mt-3 font-display font-extrabold tracking-tight text-4xl md:text-6xl">
-              Cura che <span className="text-gradient">si sente</span>
+              Un lavoro <span className="text-gradient">semplice e preciso</span>
             </h2>
             <p className="mt-4 text-white/65 max-w-2xl">
-              Un’officina pensata per farti tornare in sella con serenità: diagnosi, manutenzione e riparazioni con attenzione ai dettagli.
+              Diagnosi, manutenzione e riparazioni. Niente fretta: la bici esce dall’officina solo quando è a posto.
             </p>
           </motion.div>
 
@@ -1032,23 +1026,23 @@ export function VoltbikeLanding() {
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="md:col-span-7 glass border border-white/12 rounded-[32px] p-8 md:p-10 relative overflow-hidden"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(650px_320px_at_20%_20%,rgba(0,245,255,0.14),transparent_70%),radial-gradient(650px_320px_at_80%_70%,rgba(163,255,0,0.10),transparent_70%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(650px_320px_at_20%_20%,rgba(217,119,6,0.14),transparent_70%),radial-gradient(650px_320px_at_80%_70%,rgba(245,158,11,0.10),transparent_70%)]" />
               <div className="relative">
                 <div className="flex items-center gap-3 text-white font-bold">
-                  <Sparkles className="w-5 h-5 text-[rgb(0,245,255)]" />
-                  Premium by design
+                  <Sparkles className="w-5 h-5 text-[rgb(217,119,6)]" />
+                  Lavoro ben fatto
                 </div>
                 <div className="mt-4 text-white/70 leading-relaxed">
-                  Linee pulite, integrazione invisibile, componenti selezionati. Un’estetica che comunica tecnologia senza urlarla.
+                  Freni, cambio e ruote controllati uno per uno. La bici torna in sella quando è davvero a posto.
                 </div>
                 <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {[
-                    { icon: <Wrench className="w-4 h-4 text-[rgb(163,255,0)]" />, title: 'Riparazioni', desc: 'Freni · cambio · ruote · forature.' },
-                    { icon: <Check className="w-4 h-4 text-[rgb(0,245,255)]" />, title: 'Manutenzione', desc: 'Check-up · regolazioni · sicurezza.' },
+                    { icon: <Wrench className="w-4 h-4 text-[rgb(245,158,11)]" />, title: 'Riparazioni', desc: 'Freni · cambio · ruote · forature.' },
+                    { icon: <Check className="w-4 h-4 text-[rgb(217,119,6)]" />, title: 'Manutenzione', desc: 'Check-up · regolazioni · sicurezza.' },
                     { icon: <Home className="w-4 h-4 text-white/70" />, title: 'A domicilio', desc: 'Interventi su richiesta.' },
                     { icon: <ShoppingBag className="w-4 h-4 text-white/70" />, title: 'Accessori e ricambi', desc: 'Disponibilità e dettagli su richiesta.' },
                   ].map((f) => (
-                    <div key={f.title} className="rounded-2xl bg-white/4 border border-white/10 p-4">
+                    <div key={f.title} className="rounded-2xl bg-white/4 p-4">
                       <div className="flex items-center gap-2 text-white/90 font-semibold">
                         {f.icon}
                         {f.title}
@@ -1074,8 +1068,8 @@ export function VoltbikeLanding() {
                   <div className="text-white font-bold">{f.title}</div>
                   <div className="mt-3 text-white/65 leading-relaxed">{f.desc}</div>
                   <div className="mt-6 inline-flex items-center gap-2 text-white/70 text-sm font-semibold">
-                    <Check className="w-4 h-4 text-[rgb(163,255,0)]" />
-                    Standard di qualità automotive
+                    <Check className="w-4 h-4 text-[rgb(245,158,11)]" />
+                    Controlli su ogni bici
                   </div>
                 </motion.div>
               ))}
@@ -1110,7 +1104,6 @@ export function VoltbikeLanding() {
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-4xl"
           >
-            <div className="text-white/60 text-xs tracking-widest uppercase font-semibold">Officina</div>
             <h2 className="mt-3 font-display font-extrabold tracking-tight text-4xl md:text-6xl">
               Dentro l’<span className="text-gradient">officina</span>
             </h2>
@@ -1163,7 +1156,7 @@ export function VoltbikeLanding() {
       </section>
 
       <section id="testimonial" className="py-24 md:py-32 relative">
-        <div className="absolute inset-0 bg-[radial-gradient(1000px_600px_at_50%_10%,rgba(0,245,255,0.08),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(1000px_600px_at_50%_10%,rgba(217,119,6,0.08),transparent_60%)]" />
         <div className="relative container mx-auto px-6">
           <motion.div
             variants={reveal}
@@ -1173,9 +1166,8 @@ export function VoltbikeLanding() {
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-4xl"
           >
-            <div className="text-white/60 text-xs tracking-widest uppercase font-semibold">Testimonial</div>
             <h2 className="mt-3 font-display font-extrabold tracking-tight text-4xl md:text-6xl">
-              Persone. Storie. <span className="text-gradient">Libertà.</span>
+              Clienti e <span className="text-gradient">racconti</span>
             </h2>
             <p className="mt-4 text-white/65 max-w-2xl">
               Esperienze reali: riparazioni puntuali, manutenzione accurata e supporto su richiesta anche a domicilio.
@@ -1196,14 +1188,14 @@ export function VoltbikeLanding() {
                     </div>
                     <div className="flex items-center gap-1">
                       {Array.from({ length: t.rating }).map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-[rgb(0,245,255)] text-[rgb(0,245,255)]" />
+                        <Star key={i} className="w-4 h-4 fill-[rgb(217,119,6)] text-[rgb(217,119,6)]" />
                       ))}
                     </div>
                   </div>
                   <div className="mt-6 text-white/75 leading-relaxed text-lg">“{t.quote}”</div>
                     <div className="mt-8 flex items-center gap-2 text-white/55 text-sm font-semibold">
-                    <Sparkles className="w-4 h-4 text-[rgb(163,255,0)]" />
-                      Verificato · Clienti Ciclomoto
+                    <Sparkles className="w-4 h-4 text-[rgb(245,158,11)]" />
+                      Clienti di Ciclomoto
                   </div>
                 </div>
               ))}
@@ -1222,7 +1214,6 @@ export function VoltbikeLanding() {
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-4xl"
           >
-            <div className="text-white/60 text-xs tracking-widest uppercase font-semibold">Contatti</div>
             <h2 className="mt-3 font-display font-extrabold tracking-tight text-4xl md:text-6xl">
               Vieni in <span className="text-gradient">officina</span>
             </h2>
@@ -1237,12 +1228,12 @@ export function VoltbikeLanding() {
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
                   {
-                    icon: <Wrench className="w-4 h-4 text-[rgb(163,255,0)]" />,
+                    icon: <Wrench className="w-4 h-4 text-[rgb(245,158,11)]" />,
                     title: 'Manutenzione e riparazioni',
                     desc: 'Bici muscolari, elettriche e a pedalata assistita.',
                   },
                   {
-                    icon: <Home className="w-4 h-4 text-[rgb(0,245,255)]" />,
+                    icon: <Home className="w-4 h-4 text-[rgb(217,119,6)]" />,
                     title: 'Riparazioni a domicilio',
                     desc: 'Disponibile su richiesta, in base al tipo di intervento.',
                   },
@@ -1297,9 +1288,8 @@ export function VoltbikeLanding() {
             </div>
 
             <div className="lg:col-span-5 glass border border-white/12 rounded-[32px] p-8 md:p-10 relative overflow-hidden">
-              <div className="absolute inset-0 bg-[radial-gradient(650px_340px_at_40%_20%,rgba(0,245,255,0.12),transparent_70%),radial-gradient(650px_340px_at_70%_70%,rgba(163,255,0,0.10),transparent_72%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(650px_340px_at_40%_20%,rgba(217,119,6,0.12),transparent_70%),radial-gradient(650px_340px_at_70%_70%,rgba(245,158,11,0.10),transparent_72%)]" />
               <div className="relative">
-                <div className="text-white/60 text-xs tracking-widest uppercase font-semibold">Indirizzo</div>
                 <div className="mt-3 text-white text-2xl md:text-3xl font-extrabold tracking-tight font-display">
                   {(data as any).footer.address}
                 </div>
@@ -1469,3 +1459,4 @@ export function VoltbikeLanding() {
     </div>
   )
 }
+

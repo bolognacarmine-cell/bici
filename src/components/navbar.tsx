@@ -113,7 +113,7 @@ export const Navbar = () => {
                 setLogoOpen(true)
                 if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(10)
               }}
-              className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center bg-white/8 border border-white/20 neon-ring shadow-[0_0_30px_rgba(0,245,255,0.18)] group-hover:scale-[1.04] transition-transform duration-300 cursor-zoom-in"
+              className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center bg-white/8 border border-white/20 neon-ring shadow-[0_0_30px_rgba(217,119,6,0.18)] group-hover:scale-[1.04] transition-transform duration-300 cursor-zoom-in"
               aria-label="Apri il logo"
             >
               {logoOk ? (
@@ -126,7 +126,7 @@ export const Navbar = () => {
                   onError={() => setLogoOk(false)}
                 />
               ) : (
-                <Bike className="text-white w-7 h-7 drop-shadow-[0_0_12px_rgba(0,245,255,0.35)]" />
+                <Bike className="text-white w-7 h-7 drop-shadow-[0_0_12px_rgba(217,119,6,0.35)]" />
               )}
             </button>
             <Link href="/" className="font-display text-2xl font-bold tracking-tight">
@@ -148,7 +148,7 @@ export const Navbar = () => {
             <div className="flex items-center gap-3 ml-6">
               <a
                 href={CONTACT_TEL_HREF}
-                className="tap-target px-5 py-3 rounded-2xl btn-primary font-bold text-sm flex items-center gap-2 hover:shadow-[0_0_40px_rgba(0,245,255,0.20)] transition-shadow"
+                className="tap-target px-5 py-3 rounded-2xl btn-primary font-bold text-sm flex items-center gap-2 hover:shadow-[0_0_40px_rgba(217,119,6,0.20)] transition-shadow"
               >
                 <PhoneCall className="w-4 h-4" />
                 Chiama Antonio: {CONTACT_ANTONIO_PHONE}
@@ -292,7 +292,7 @@ export const Navbar = () => {
               </div>
 
               <div className="p-8 flex flex-col items-center text-center">
-                <div className="w-44 h-44 rounded-full overflow-hidden bg-white/6 border border-white/12 shadow-[0_0_55px_rgba(0,245,255,0.16)] flex items-center justify-center">
+                <div className="w-44 h-44 rounded-full overflow-hidden bg-white/6 border border-white/12 shadow-[0_0_55px_rgba(217,119,6,0.16)] flex items-center justify-center">
                   {logoOk ? (
                     <img src="/logo-vincenzobike.png?v=3" alt="Ciclo Moto" className="w-40 h-40 object-contain" />
                   ) : (

@@ -1,23 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { MobileContactBar } from "@/components/mobile-contact-bar";
 import CookieBanner from "@/components/CookieBanner";
 import { Navbar } from "@/components/navbar";
 import { MobileFooterAccordion } from "@/components/mobile-footer-accordion";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: 'swap',
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://vincenzobike.it"),
@@ -54,8 +41,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#050608" },
-    { media: "(prefers-color-scheme: dark)", color: "#050608" },
+    { media: "(prefers-color-scheme: light)", color: "#0b1120" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1120" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -71,7 +58,7 @@ export default function RootLayout({
     <html
       lang="it"
       suppressHydrationWarning
-      className={`dark ${inter.variable} ${spaceGrotesk.variable} antialiased`}
+      className="dark antialiased"
     >
       <body className="min-h-screen flex flex-col">
         <ThemeProvider

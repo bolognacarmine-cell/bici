@@ -1,45 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: ui-serif, Georgia, "Times New Roman", serif;
 
-  --color-ink: #050608;
-  --color-ink-2: #0b0d12;
-  --color-anthracite: #11131a;
-  --color-electric: #00f5ff;
-  --color-lime: #a3ff00;
+  --color-ink: #0f172a;
+  --color-ink-2: #1e293b;
+  --color-anthracite: #111827;
+  --color-electric: #d97706;
+  --color-lime: #f59e0b;
   
-  --color-bg-light: #0b0d12;
-  --color-bg-dark: #050608;
+  --color-bg-light: #111827;
+  --color-bg-dark: #0b1120;
 
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
-  --radius-3xl: 2rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
 }
 
 :root {
   --background: var(--color-bg-dark);
   --foreground: rgba(255, 255, 255, 0.92);
-  --muted: rgba(255, 255, 255, 0.64);
-  --muted-2: rgba(255, 255, 255, 0.48);
+  --muted: rgba(255, 255, 255, 0.75);
+  --muted-2: rgba(255, 255, 255, 0.58);
   --card-bg: rgba(17, 19, 26, 0.55);
   --card-border: rgba(255, 255, 255, 0.10);
   --glass: rgba(17, 19, 26, 0.40);
   --glass-strong: rgba(17, 19, 26, 0.65);
-  --shadow-neon: 0 0 40px rgba(0, 245, 255, 0.14);
+  --shadow-neon: 0 12px 32px rgba(15, 23, 42, 0.35);
 }
 
 .dark {
   --background: var(--color-bg-dark);
   --foreground: rgba(255, 255, 255, 0.92);
-  --muted: rgba(255, 255, 255, 0.64);
-  --muted-2: rgba(255, 255, 255, 0.48);
-  --card-bg: rgba(17, 19, 26, 0.55);
-  --card-border: rgba(255, 255, 255, 0.10);
-  --glass: rgba(17, 19, 26, 0.40);
-  --glass-strong: rgba(17, 19, 26, 0.65);
-  --shadow-neon: 0 0 40px rgba(0, 245, 255, 0.14);
+  --muted: rgba(255, 255, 255, 0.75);
+  --muted-2: rgba(255, 255, 255, 0.58);
+  --card-bg: rgba(17, 24, 39, 0.65);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --glass: rgba(17, 24, 39, 0.55);
+  --glass-strong: rgba(17, 24, 39, 0.78);
+  --shadow-neon: 0 12px 32px rgba(15, 23, 42, 0.35);
 }
 
 html {
@@ -63,6 +63,11 @@ body {
   padding-right: env(safe-area-inset-right);
 }
 
+p {
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
 @media (max-width: 768px) {
   #siteContent {
     transform: translateX(0);
@@ -76,11 +81,11 @@ body {
 }
 
 ::selection {
-  background: rgba(0, 245, 255, 0.22);
+  background: rgba(217, 119, 6, 0.30);
 }
 
 :focus-visible {
-  outline: 2px solid rgba(0, 245, 255, 0.85);
+  outline: 2px solid #f59e0b;
   outline-offset: 3px;
 }
 
@@ -92,27 +97,23 @@ body {
 
 .glass {
   background: var(--glass);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--card-border);
 }
 
 .glass-dark {
   background: var(--glass-strong);
-  backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, var(--color-electric), var(--color-lime));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #f59e0b;
 }
 
 .text-gradient-blue {
-  background: linear-gradient(90deg, var(--color-electric), rgba(0, 245, 255, 0.55));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #f59e0b;
 }
 
 .tap-target {
@@ -122,13 +123,21 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.92), rgba(163, 255, 0, 0.92));
-  @apply text-black shadow-lg active:scale-95 transition-all duration-300;
+  background: #b45309;
+  @apply text-white shadow-sm active:scale-[0.98] transition-colors duration-200;
+}
+
+.btn-primary:hover {
+  background: #92400e;
 }
 
 .btn-secondary {
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.22), rgba(255, 255, 255, 0.08));
-  @apply text-white active:scale-95 transition-all duration-300;
+  background: rgba(255, 255, 255, 0.04);
+  @apply text-white active:scale-[0.98] transition-colors duration-200;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.09);
 }
 
 /* Keyboard avoidance padding */
@@ -147,24 +156,18 @@ img {
 
 .bg-noise {
   background-image:
-    radial-gradient(1200px 600px at 10% 10%, rgba(0, 245, 255, 0.12), transparent 60%),
-    radial-gradient(900px 600px at 90% 30%, rgba(163, 255, 0, 0.10), transparent 55%),
-    radial-gradient(600px 400px at 40% 95%, rgba(0, 245, 255, 0.10), transparent 55%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 24%, rgba(255, 255, 255, 0.02));
+    radial-gradient(1200px 600px at 10% 10%, rgba(217, 119, 6, 0.07), transparent 60%),
+    radial-gradient(900px 600px at 90% 30%, rgba(245, 158, 11, 0.05), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent 24%, rgba(255, 255, 255, 0.015));
 }
 
 .grid-overlay {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 54px 54px;
-  mask-image: radial-gradient(520px 420px at 50% 35%, black, transparent 70%);
+  background: none;
 }
 
 .scanline {
-  background: linear-gradient(180deg, transparent, rgba(0, 245, 255, 0.08), transparent);
-  animation: scan 6s linear infinite;
-  opacity: 0.7;
+  background: linear-gradient(180deg, transparent, rgba(217, 119, 6, 0.05), transparent);
+  opacity: 0.35;
 }
 
 .img-op {

@@ -1,75 +1,66 @@
-# Ciclofficina Vincenzo – Tradizione e Passione su Due Ruote
+# Ciclofficina Vincenzo
 
-Benvenuti nel repository ufficiale di **Ciclofficina Vincenzo**. Questo progetto è un sito web moderno sviluppato con **Next.js 16**, **Tailwind CSS 4** e **GSAP**, progettato per riflettere i trend UI del 2026 e offrire un'esperienza utente premium su dispositivi mobile e desktop.
+Sito ufficiale di Ciclofficina Vincenzo, officina bici a Marcianise (CE). Il progetto è realizzato con Next.js 16, Tailwind CSS 4 e TypeScript.
 
-## 🚀 Caratteristiche Tecniche
+## Il progetto
 
-- **Framework**: [Next.js](https://nextjs.org/) (App Router)
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/) con Glassmorphism 2.0
-- **Animazioni**: [GSAP](https://greensock.com/gsap/) (Scroll-triggered) e [Framer Motion](https://www.framer.com/motion/) (3D Tilt effects)
-- **PWA**: Configurazione Progressive Web App con supporto Offline e Safe-area per iOS/Android
-- **AI Integration**: Chatbot "Vincenzo AI" integrato con supporto Voice Search (Web Speech API)
-- **Admin Panel**: Pannello di amministrazione dedicato per la gestione dinamica di Promozioni e Prodotti
+Il sito presenta il lavoro dell’officina: manutenzione, riparazioni, ricambi e accessori per bici muscolari ed e-bike. I contenuti sono gestibili dal pannello admin e pubblicati tramite API.
 
-## 🛠 Installazione
+## Stack
 
-1. Clona il repository:
-   ```bash
-   git clone https://github.com/bolognacarmine-cell/bici.git
-   ```
-2. Installa le dipendenze:
-   ```bash
-   npm install
-   ```
-3. Avvia il server di sviluppo:
-   ```bash
-   npm run dev
-   ```
-4. Visita `http://localhost:3000` per vedere il sito o `http://localhost:3000/admin` per il pannello admin.
+- Next.js 16 (App Router)
+- React 19, TypeScript
+- Tailwind CSS 4
+- GSAP e Framer Motion per le animazioni
+- MongoDB per i dati dinamici
+- Cloudinary per le immagini
 
-## 📱 Ottimizzazione Mobile 2026
+## Avvio in locale
 
-Il sito è ottimizzato per **iOS Safari** e **Android Chrome**, includendo:
-- Gestione della **Dynamic Island** e dei Notch tramite `safe-area-inset`.
-- Touch targets minimi di **48x48px**.
-- Feedback aptico (**Haptics**) sulle interazioni principali.
-- Performance Lighthouse puntate al **100/100**.
+```bash
+git clone https://github.com/bolognacarmine-cell/bici.git
+cd bici
+npm install
+npm run dev
+```
 
-## 🎨 Design System
+Apri `http://localhost:3000`. Il pannello admin è disponibile su `http://localhost:3000/admin`.
 
-- **Palette**: Gradienti Blue/Cyan (`#0a75ad` → `#00d4ff`) con accenti Orange meccanico.
-- **Tipografia**: *Plus Jakarta Sans* (Sans) e *Space Grotesk* (Display).
+## Comandi utili
 
-## 🌐 Deployment su Render
+| Comando | Descrizione |
+| --- | --- |
+| `npm run dev` | Avvia il server di sviluppo |
+| `npm run build` | Crea la build di produzione |
+| `npm run start` | Avvia la build di produzione |
+| `npm run lint` | Esegue ESLint |
 
-Il sito è ottimizzato per il deployment su **Render.com**, con **deploy automatico** ad ogni push su GitHub.
+## Panoramica delle cartelle
 
-### Opzione consigliata (Blueprint)
+- `src/app`: pagine, layout e fogli di stile globali
+- `src/components`: componenti React (navbar, gallery, chatbot, banner cookie)
+- `src/components/voltbike`: homepage e relativi componenti
+- `src/lib`: utility, schema dei dati e contatti
+- `admin-panel`: interfaccia di amministrazione
+- `controllers`, `routes`, `services`, `middleware`: logica lato server
+- `public`: immagini, loghi e file statici
 
-Nel repo è presente `render.yaml`.
+## Deployment
 
-1. Su Render: **New** → **Blueprint**
-2. Seleziona il repository GitHub
-3. Conferma: Render leggerà `render.yaml` e creerà il servizio con:
-   - `autoDeploy: true` (redeploy automatico ad ogni push)
-   - `buildCommand: npm ci && npm run build`
-   - `startCommand: npm run start -- --port $PORT`
+Il repository contiene `render.yaml` per il deploy automatico su Render. A ogni push su GitHub il servizio viene ricostruito e ripubblicato.
 
-Variabili d’ambiente richieste:
-- `ADMIN_PASSWORD` (obbligatoria per abilitare l’admin)
-- `ADMIN_SESSION_SECRET` (consigliata; se assente viene usata `ADMIN_PASSWORD`)
-- `ADMIN_USER` (opzionale, default `admin`)
+Variabili d’ambiente principali:
 
-### Opzione manuale (Web Service)
+| Variabile | Note |
+| --- | --- |
+| `ADMIN_PASSWORD` | Obbligatoria per accedere all’admin |
+| `ADMIN_SESSION_SECRET` | Consigliata; se assente viene usata `ADMIN_PASSWORD` |
+| `ADMIN_USER` | Opzionale, predefinito `admin` |
 
-1. Crea un nuovo **Web Service**
-2. Collega il repository GitHub
-3. Imposta:
-   - **Runtime**: Node
-   - **Build Command**: `npm ci && npm run build`
-   - **Start Command**: `npm run start -- --port $PORT`
-4. In **Settings** verifica che **Auto-Deploy** sia attivo
+## Contatti
+
+Ciclofficina Vincenzo — Via Novelli, 51 — Marcianise (CE).
 
 ---
-© 2026 Ciclofficina Vincenzo – Marcianise (CE). Tutti i diritti riservati.
 
+© 2026 Ciclofficina Vincenzo. Tutti i diritti riservati.
